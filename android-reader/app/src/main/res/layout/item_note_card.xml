@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_paper_card"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/vNoteColorDot"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:background="@drawable/bg_swatch_dot" />
+
+        <TextView
+            android:id="@+id/tvNoteSection"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/zz_muted"
+            android:textSize="11.5sp" />
+
+        <TextView
+            android:id="@+id/btnNoteEdit"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:text="批注"
+            android:textColor="@color/zz_accent"
+            android:textSize="11.5sp" />
+
+        <TextView
+            android:id="@+id/btnNoteDelete"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="6dp"
+            android:paddingEnd="4dp"
+            android:text="删除"
+            android:textColor="@color/zz_warn"
+            android:textSize="11.5sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvNoteExcerpt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:lineSpacingExtra="2dp"
+        android:maxLines="3"
+        android:textColor="@color/zz_text_strong"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/tvNoteBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_segment_container"
+        android:lineSpacingExtra="2dp"
+        android:padding="8dp"
+        android:textColor="@color/zz_text"
+        android:textSize="12.5sp"
+        android:visibility="gone" />
+</LinearLayout>

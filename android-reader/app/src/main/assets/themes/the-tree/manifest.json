@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "themeId": "the-tree",
+  "name": "彩铅水彩绘本包",
+  "description": "知枝默认风格：暖纸底面配 6 色彩铅 9-slice 卡片方框与 3-slice 彩铅直箭头",
+  "box9Slice": {
+    "slice": "49 49 fill",
+    "width": "22px",
+    "borderWidth": "11px"
+  },
+  "arrow3Slice": {
+    "slice": "0 38 0 16 fill",
+    "headWidth": "20px",
+    "tailWidth": "8px",
+    "height": "20px"
+  },
+  "slots": {
+    "box.sage": "box_sage.png",
+    "box.sky": "box_sky.png",
+    "box.honey": "box_honey.png",
+    "box.coral": "box_coral.png",
+    "box.wood": "box_wood.png",
+    "box.lavender": "box_lavender.png",
+    "arrow.sage": "arrow_sage.png",
+    "arrow.sky": "arrow_sky.png",
+    "arrow.honey": "arrow_honey.png",
+    "arrow.coral": "arrow_coral.png",
+    "arrow.wood": "arrow_wood.png",
+    "arrow.loop": "arrow_loop.png"
+  },
+  "tokens": {
+    "light": {
+      "--bg": "#FAF7F2",
+      "--surface": "#FFFDF9",
+      "--paper-tint": "#F3EEE5",
+      "--paper-deep": "#EAE2D5",
+      "--line": "#E4DCCE",
+      "--line-strong": "#CCC0AC",
+      "--accent": "#2C5270",
+      "--head-unit": "#1B3952",
+      "--accent-tint": "#EEF3F7",
+      "--radius": "7px"
+    },
+    "dark": {
+      "--bg": "#181715",
+      "--surface": "#211F1C",
+      "--paper-tint": "#272420",
+      "--paper-deep": "#322E28",
+      "--line": "#38332C",
+      "--line-strong": "#524A40",
+      "--accent": "#8AB5D9",
+      "--head-unit": "#ABD0EE",
+      "--accent-tint": "#1F2A33"
+    }
+  }
+}

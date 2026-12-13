@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZhizhiReader" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/zz_accent</item>
+        <item name="colorOnPrimary">@color/zz_on_accent</item>
+        <item name="colorPrimaryContainer">@color/zz_accent_tint</item>
+        <item name="colorOnPrimaryContainer">@color/zz_accent</item>
+        <item name="colorSecondary">@color/zz_green</item>
+        <item name="colorOnSecondary">@color/zz_on_accent</item>
+        <item name="colorSurface">@color/zz_surface</item>
+        <item name="colorOnSurface">@color/zz_text</item>
+        <item name="colorSurfaceVariant">@color/zz_paper_tint</item>
+        <item name="colorOnSurfaceVariant">@color/zz_muted</item>
+        <item name="colorOutline">@color/zz_line</item>
+        <item name="android:windowBackground">@color/zz_bg</item>
+        <item name="android:statusBarColor">@color/zz_bg</item>
+        <item name="android:navigationBarColor">@color/zz_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

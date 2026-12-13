@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{DESC}}">
+<meta name="generator" content="zhizhi-study-handbook-v2.5">
+<!--{{FAVICON}}-->
+<title>{{TITLE}}</title>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var p=JSON.parse(localStorage.getItem('hb:{{ID}}:prefs')||'{}');if(p.theme==='light'||p.theme==='dark')d.setAttribute('data-theme',p.theme);if(p.fs)d.style.setProperty('--fs-step',p.fs);}catch(e){}})();</script>
+<style>
+/*{{CSS}}*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <button type="button" class="tb-btn" id="sb-toggle" aria-controls="sb" aria-expanded="true" title="显示或隐藏目录">☰<span class="hide-s"> 目录</span></button>
+  <a class="tb-title" href="#cover"><!--{{LOGO}}--><span class="tb-title-t">{{TITLE}}</span></a>
+  <span class="tb-loc" id="loc" aria-live="polite"></span>
+  <span class="tb-sp"></span>
+  <div class="prog-wrap">
+    <button type="button" class="tb-btn prog-btn" id="btn-prog" aria-expanded="false" aria-controls="prog-pop" title="查看阅读进度预览（每节有效阅读后翻至下节自动计入已读）">
+      <svg class="prog-ring" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <circle class="prog-bg" cx="12" cy="12" r="9" />
+        <circle class="prog-arc" id="prog-arc" cx="12" cy="12" r="9" stroke-dasharray="56.55" stroke-dashoffset="56.55" />
+      </svg>
+      <span class="prog-pct" id="prog-pct">0%</span>
+    </button>
+    <div class="prog-pop" id="prog-pop" role="region" aria-label="阅读进度预览" hidden></div>
+  </div>
+  <!--{{EN_BTN}}-->
+  <!--{{VOCAB_BTN}}-->
+  <button type="button" class="tb-btn" id="btn-recite" aria-pressed="false" title="默写模式：遮盖重点并收起所有参考答案，点击逐个揭开">默写<span class="hide-s">自测</span></button>
+  <span class="tb-group hide-s"><button type="button" class="tb-btn" id="btn-fs-down" title="缩小字号" aria-label="缩小字号">A−</button><button type="button" class="tb-btn" id="btn-fs-up" title="放大字号" aria-label="放大字号">A+</button></span>
+  <button type="button" class="tb-btn" id="btn-theme" title="切换深浅色" aria-label="切换深浅色">◐</button>
+  <div class="read-line" aria-hidden="true"><i id="read-fill"></i></div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="shell">
+<!--{{SIDEBAR}}-->
+<main class="main" id="main">
+<!--{{MAIN}}-->
+</main>
+</div>
+<button type="button" class="to-top" id="to-top" aria-label="回到顶部" hidden>↑</button>
+<script type="application/json" id="hb-data">{{DATA}}</script>
+<script>
+/*{{JS}}*/
+</script>
+</body>
+</html>

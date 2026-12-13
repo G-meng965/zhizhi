@@ -1,0 +1,34 @@
+{
+  "id": "demo-paysec",
+  "title": "数字支付与商务安全 · 示范手册",
+  "subtitle": "study-handbook 功能示范 · 零件库 + 密码实验室 + 真题自测",
+  "version": "1.0",
+  "author": "study-handbook 示例",
+  "output_name": "数字支付与商务安全_示范手册",
+  "numbering_start": 0,
+  "module_label": "第 {n} 站",
+  "intro": "本示范课程用于验证 **study-handbook** 的全部组件能力：先把复杂协议拆为底层零件，再通过分步泳道、声明式计算器、排序练习和自测错题本完成闭环复习。",
+  "sources_note": "页码为示例演示口径，正式制作时由 ingest.py 抽取的真实物理页码填入。",
+  "sources": [
+    { "id": "复习大纲", "short": "复习大纲", "title": "2025 数字支付与商务安全期末复习资料", "kind": "PDF" },
+    { "id": "真题", "short": "2025真题", "title": "2025 秋季期末真题示例", "kind": "真题" }
+  ],
+  "modules": [
+    {
+      "id": "m0",
+      "code": "0",
+      "label": "第 0 站 · 底层零件",
+      "title": "最小知识单元与积木原理",
+      "subtitle": "先认识最底层的 4 个核心原子部件，后面的数字签名与数字信封都是它们的组合。",
+      "units": ["u0-1"]
+    },
+    {
+      "id": "m1",
+      "code": "1",
+      "label": "第 1 站 · 密码核心",
+      "title": "公钥密码、数字签名与数字信封",
+      "subtitle": "动手演练公钥/私钥双模式、RSA 迷你演算、哈希篡改检测与混合加密流程。",
+      "units": ["u1-1", "u1-2"]
+    }
+  ]
+}

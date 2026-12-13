@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "themeId": "sketch-board",
+  "name": "手绘白板思考图包",
+  "description": "清爽白板底色与极简手绘矢量线框，适合理工推导与考前极速扫读",
+  "box9Slice": {
+    "slice": "49 49 fill",
+    "width": "22px",
+    "borderWidth": "11px"
+  },
+  "arrow3Slice": {
+    "slice": "0 38 0 16 fill",
+    "headWidth": "20px",
+    "tailWidth": "8px",
+    "height": "20px"
+  },
+  "slots": {
+    "box.sage": "box.svg",
+    "box.sky": "box.svg",
+    "box.honey": "box.svg",
+    "box.coral": "box.svg",
+    "box.wood": "box.svg",
+    "box.lavender": "box.svg",
+    "arrow.sage": "arrow.svg",
+    "arrow.sky": "arrow.svg",
+    "arrow.honey": "arrow.svg",
+    "arrow.coral": "arrow.svg",
+    "arrow.wood": "arrow.svg",
+    "arrow.loop": "arrow_loop.svg"
+  },
+  "tokens": {
+    "light": {
+      "--bg": "#FBFBF9",
+      "--surface": "#FFFFFF",
+      "--paper-tint": "#F2F4F7",
+      "--paper-deep": "#E6EAF0",
+      "--line": "#DCE2EA",
+      "--line-strong": "#B8C4D4",
+      "--accent": "#2C4A6E",
+      "--head-unit": "#1D324D",
+      "--accent-tint": "#EDF3F9",
+      "--radius": "8px"
+    },
+    "dark": {
+      "--bg": "#15181C",
+      "--surface": "#1D2127",
+      "--paper-tint": "#242A32",
+      "--paper-deep": "#2E3640",
+      "--line": "#343D48",
+      "--line-strong": "#4D5A6B",
+      "--accent": "#8BB9E8",
+      "--head-unit": "#B4D5F6",
+      "--accent-tint": "#1D2A38"
+    }
+  }
+}

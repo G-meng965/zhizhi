@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "themeId": "editorial-ink",
+  "name": "素纸青墨书卷包",
+  "description": "传统典雅素纸配青墨细线几何边框，适合深度人文与长篇精讲",
+  "box9Slice": {
+    "slice": "49 49 fill",
+    "width": "22px",
+    "borderWidth": "11px"
+  },
+  "arrow3Slice": {
+    "slice": "0 38 0 16 fill",
+    "headWidth": "20px",
+    "tailWidth": "8px",
+    "height": "20px"
+  },
+  "slots": {
+    "box.sage": "box_sage.svg",
+    "box.sky": "box_sky.svg",
+    "box.honey": "box_honey.svg",
+    "box.coral": "box_coral.svg",
+    "box.wood": "box_wood.svg",
+    "box.lavender": "box_lavender.svg",
+    "arrow.sage": "arrow_sage.svg",
+    "arrow.sky": "arrow_sky.svg",
+    "arrow.honey": "arrow_honey.svg",
+    "arrow.coral": "arrow_coral.svg",
+    "arrow.wood": "arrow_wood.svg",
+    "arrow.loop": "arrow_loop.svg"
+  },
+  "tokens": {
+    "light": {
+      "--bg": "#F8F5EE",
+      "--surface": "#FFFDF8",
+      "--paper-tint": "#EFEAE0",
+      "--paper-deep": "#E4DDD0",
+      "--line": "#DDD4C4",
+      "--line-strong": "#BEB29D",
+      "--accent": "#1F4E5F",
+      "--head-unit": "#153642",
+      "--accent-tint": "#EAF2F4",
+      "--radius": "5px"
+    },
+    "dark": {
+      "--bg": "#16191A",
+      "--surface": "#1F2325",
+      "--paper-tint": "#262B2E",
+      "--paper-deep": "#30363A",
+      "--line": "#363D42",
+      "--line-strong": "#505A61",
+      "--accent": "#7FB7C8",
+      "--head-unit": "#AAD7E5",
+      "--accent-tint": "#1D2C31"
+    }
+  }
+}

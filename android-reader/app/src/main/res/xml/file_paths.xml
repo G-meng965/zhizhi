@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Strictly expose ONLY verified self-update APKs and exported annotated page PNGs inside app cache -->
+    <cache-path
+        name="apk_updates"
+        path="apk-updates/" />
+    <cache-path
+        name="exported_images"
+        path="exported-images/" />
+</paths>

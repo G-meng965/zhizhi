@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">知枝</string>
+    <string name="shelf_subtitle">离线学习手册 · 平板横版批注书架</string>
+    <string name="btn_import">导入手册</string>
+    <string name="btn_backup">备份/恢复</string>
+    <string name="search_books_hint">搜索书架手册或课程名称…</string>
+    <string name="empty_shelf_title">书架还是空的</string>
+    <string name="empty_shelf_desc">点击右上角「导入手册」选择本地知枝 .html 文件，或在微信/文件管理器中直接用「知枝」打开。</string>
+    <string name="mode_browse">浏览</string>
+    <string name="mode_highlight">荧光笔</string>
+    <string name="mode_draw">圈画</string>
+    <string name="mode_eraser">橡皮</string>
+    <string name="notes_drawer_title">批注笔记本</string>
+    <string name="notes_empty">还没有高亮或文字批注。\n选中正文或在「荧光笔」模式下用触控笔划过文字即可标记。</string>
+</resources>

@@ -1,0 +1,434 @@
+/* Zhizhi Reader Android · Injected Annotation & Stylus Markup Stylesheet */
+:root {
+  --zz-hl-yellow: rgba(246, 213, 92, 0.44);
+  --zz-hl-green: rgba(114, 207, 159, 0.38);
+  --zz-hl-blue: rgba(120, 184, 240, 0.36);
+  --zz-hl-pink: rgba(236, 134, 152, 0.36);
+
+  --zz-ul-yellow: #C99100;
+  --zz-ul-green: #1B7D4E;
+  --zz-ul-blue: #1E63A6;
+  --zz-ul-pink: #C43B54;
+
+  --zz-tc-yellow: #966300;
+  --zz-tc-green: #16653E;
+  --zz-tc-blue: #18518A;
+  --zz-tc-pink: #B42840;
+
+  --zz-pop-bg: #FFFDF9;
+  --zz-pop-line: #CCC0AC;
+  --zz-pop-text: #27221E;
+  --zz-pop-muted: #5F564D;
+  --zz-pop-tint: #F3EEE5;
+}
+
+:root[data-theme="dark"] {
+  --zz-hl-yellow: rgba(226, 182, 56, 0.30);
+  --zz-hl-green: rgba(82, 183, 136, 0.28);
+  --zz-hl-blue: rgba(104, 168, 229, 0.30);
+  --zz-hl-pink: rgba(230, 122, 142, 0.30);
+
+  --zz-ul-yellow: #EBC352;
+  --zz-ul-green: #6AD09D;
+  --zz-ul-blue: #7BB8F2;
+  --zz-ul-pink: #F08A9D;
+
+  --zz-tc-yellow: #F3CB64;
+  --zz-tc-green: #7DD8AA;
+  --zz-tc-blue: #8BC3F7;
+  --zz-tc-pink: #F497A8;
+
+  --zz-pop-bg: #24221F;
+  --zz-pop-line: #524A40;
+  --zz-pop-text: #EAE4DB;
+  --zz-pop-muted: #ADA397;
+  --zz-pop-tint: #322E28;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zz-hl-yellow: rgba(226, 182, 56, 0.30);
+    --zz-hl-green: rgba(82, 183, 136, 0.28);
+    --zz-hl-blue: rgba(104, 168, 229, 0.30);
+    --zz-hl-pink: rgba(230, 122, 142, 0.30);
+    --zz-ul-yellow: #EBC352;
+    --zz-ul-green: #6AD09D;
+    --zz-ul-blue: #7BB8F2;
+    --zz-ul-pink: #F08A9D;
+    --zz-tc-yellow: #F3CB64;
+    --zz-tc-green: #7DD8AA;
+    --zz-tc-blue: #8BC3F7;
+    --zz-tc-pink: #F497A8;
+    --zz-pop-bg: #24221F;
+    --zz-pop-line: #524A40;
+    --zz-pop-text: #EAE4DB;
+    --zz-pop-muted: #ADA397;
+    --zz-pop-tint: #322E28;
+  }
+}
+
+/* Unified containing block for Zhizhi units, cover, chapter headers, footer, AND generic fallback documents */
+article.unit,
+header.cover,
+header.ch-head,
+footer.foot,
+main.main,
+.zz-readable-root {
+  position: relative;
+}
+
+/* Text-anchored highlight spans (zero layout/width shift) */
+.zz-hl {
+  border-radius: 3px;
+  cursor: pointer;
+  transition: filter 0.14s ease;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.zz-hl.zz-style-highlight.zz-c-yellow { background-color: var(--zz-hl-yellow); }
+.zz-hl.zz-style-highlight.zz-c-green  { background-color: var(--zz-hl-green); }
+.zz-hl.zz-style-highlight.zz-c-blue   { background-color: var(--zz-hl-blue); }
+.zz-hl.zz-style-highlight.zz-c-pink   { background-color: var(--zz-hl-pink); }
+
+.zz-hl.zz-style-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2.2px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;
+}
+.zz-hl.zz-style-underline.zz-c-yellow { text-decoration-color: var(--zz-ul-yellow); }
+.zz-hl.zz-style-underline.zz-c-green  { text-decoration-color: var(--zz-ul-green); }
+.zz-hl.zz-style-underline.zz-c-blue   { text-decoration-color: var(--zz-ul-blue); }
+.zz-hl.zz-style-underline.zz-c-pink   { text-decoration-color: var(--zz-ul-pink); }
+
+/* Keep font-weight identical so textcolor never causes line-wrap reflow */
+.zz-hl.zz-style-textcolor.zz-c-yellow { color: var(--zz-tc-yellow); }
+.zz-hl.zz-style-textcolor.zz-c-green  { color: var(--zz-tc-green); }
+.zz-hl.zz-style-textcolor.zz-c-blue   { color: var(--zz-tc-blue); }
+.zz-hl.zz-style-textcolor.zz-c-pink   { color: var(--zz-tc-pink); }
+
+/* Respect recite-mode masking completely, including any note indicator */
+body.recite mark.k:not(.show) .zz-hl {
+  color: transparent !important;
+  background-color: transparent !important;
+  text-decoration: none !important;
+}
+body.recite mark.k:not(.show) .zz-hl::after,
+body.exam-en .term:not(.peek) .zz-hl::after {
+  display: none !important;
+}
+
+/* Subtle note marker on last segment: zero DOM text nodes -> offsets remain invariant */
+.zz-hl[data-zz-has-note="1"][data-zz-last="1"] {
+  position: relative;
+}
+.zz-hl[data-zz-has-note="1"][data-zz-last="1"]::after {
+  content: "注";
+  display: inline-block;
+  font-size: 9.5px;
+  line-height: 1;
+  font-weight: 700;
+  vertical-align: super;
+  margin-left: 1px;
+  padding: 1.5px 3px;
+  border-radius: 3px;
+  background: var(--accent, #2C5270);
+  color: var(--on-accent, #FFFDF9);
+  pointer-events: auto;
+}
+
+@keyframes zzPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(44, 82, 112, 0.55); }
+  50%  { box-shadow: 0 0 0 6px rgba(44, 82, 112, 0.16); }
+  100% { box-shadow: 0 0 0 0 rgba(44, 82, 112, 0); }
+}
+
+.zz-hl.zz-flash {
+  animation: zzPulse 0.9s ease-out 2;
+}
+
+/* Live pen sweep preview overlay */
+.zz-sweep-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+}
+.zz-sweep-rect {
+  position: fixed;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Follow-reading fade highlighter ribbon canvas (120fps smooth, text stays crisp via blend mode) */
+.zz-fade-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9985;
+  mix-blend-mode: multiply;
+}
+:root[data-theme="dark"] .zz-fade-canvas {
+  mix-blend-mode: screen;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .zz-fade-canvas {
+    mix-blend-mode: screen;
+  }
+}
+
+/* Per-unit SVG vector ink layer */
+.zz-ink-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 12;
+}
+/* Persistent freehand highlighter SVG layer: blended cleanly so underlying ink text stays razor-sharp */
+.zz-ink-layer.zz-ink-hl-layer {
+  z-index: 11;
+  mix-blend-mode: multiply;
+}
+:root[data-theme="dark"] .zz-ink-layer.zz-ink-hl-layer {
+  mix-blend-mode: screen;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .zz-ink-layer.zz-ink-hl-layer {
+    mix-blend-mode: screen;
+  }
+}
+
+/* Only disable text selection when finger-drawing is active; in pen-only mode fingers keep native scroll & selection */
+body.zz-mode-highlight.zz-touch-markup,
+body.zz-mode-draw.zz-touch-markup,
+body.zz-mode-eraser.zz-touch-markup {
+  -webkit-user-select: none;
+  user-select: none;
+}
+body.zz-mode-draw.zz-touch-markup .zz-readable-root,
+body.zz-mode-highlight.zz-touch-markup .zz-readable-root,
+body.zz-mode-eraser.zz-touch-markup .zz-readable-root {
+  touch-action: none;
+}
+
+/* Capture mode: disable smooth scrolling so slice jumps are instant & exact, and hide sticky chrome/TOC */
+html.zz-capture-active,
+html.zz-capture-active * {
+  scroll-behavior: auto !important;
+}
+html.zz-capture-active header.top > .read-line,
+body.zz-capture-hide-chrome header.top,
+body.zz-capture-hide-chrome .to-top,
+body.zz-capture-hide-chrome .prog-pop,
+body.zz-capture-hide-chrome .zz-pop,
+body.zz-capture-hide-chrome aside.sb,
+body.zz-capture-hide-chrome .sb,
+body.zz-capture-hide-chrome .backdrop {
+  visibility: hidden !important;
+}
+
+/* ---------- U-12 Fused Single-Bar Shell & Floating Left TOC Drawer ----------
+   Active ONLY inside Zhizhi Android Reader on study-handbook pages:
+   - Collapses the duplicate 52px HTML header.top to 0px while keeping .read-line (2px top hairline)
+     and #prog-pop (fixed popover inside .prog-wrap so runtime.js outside-click/reset handlers work intact).
+   - Converts .sb into a left floating overlay drawer at ALL viewport widths (zero body reflow, zero ink drift). */
+:root.zz-fused-bar {
+  --top-h: 0px !important;
+}
+html.zz-fused-bar {
+  scroll-padding-top: 20px !important;
+}
+html.zz-fused-bar header.top {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  z-index: 55 !important;
+}
+html.zz-fused-bar header.top > :not(.prog-wrap):not(.read-line) {
+  display: none !important;
+}
+html.zz-fused-bar header.top > .prog-wrap {
+  position: static !important;
+  display: block !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+html.zz-fused-bar header.top > .prog-wrap > .prog-btn,
+html.zz-fused-bar header.top > .prog-wrap > #btn-prog {
+  display: none !important;
+}
+html.zz-fused-bar header.top > .prog-wrap > .prog-pop {
+  position: fixed !important;
+  top: 8px !important;
+  left: auto !important;
+  right: var(--zz-prog-pop-right, 16px) !important;
+  max-height: min(76vh, 540px) !important;
+  pointer-events: auto !important;
+  z-index: 9995 !important;
+}
+html.zz-fused-bar header.top > .read-line {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  height: 2px !important;
+  pointer-events: none !important;
+  z-index: 54 !important;
+}
+html.zz-fused-bar .shell {
+  grid-template-columns: minmax(0, 1fr) !important;
+  min-height: 100vh !important;
+}
+html.zz-fused-bar .sb,
+html.zz-fused-bar aside.sb {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  width: min(86vw, 316px) !important;
+  z-index: 62 !important;
+  transform: translateX(-104%) !important;
+  transition: transform 0.22s ease !important;
+  visibility: visible !important;
+  box-shadow: 4px 0 24px rgba(23, 19, 16, 0.16) !important;
+}
+html.zz-fused-bar.zz-toc-open .sb,
+html.zz-fused-bar.zz-toc-open aside.sb {
+  transform: translateX(0) !important;
+}
+html.zz-fused-bar .backdrop {
+  display: none !important;
+}
+html.zz-fused-bar.zz-toc-open .backdrop {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.28) !important;
+  z-index: 58 !important;
+}
+html.zz-fused-bar .main {
+  padding-top: 24px;
+}
+
+/* Floating popover for editing an existing highlight (clamped on both X and Y) */
+.zz-pop {
+  position: fixed;
+  z-index: 9998;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--zz-pop-bg);
+  border: 1px solid var(--zz-pop-line);
+  color: var(--zz-pop-text);
+  box-shadow: 0 6px 22px rgba(23, 19, 16, 0.18);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 12.5px;
+}
+.zz-pop[hidden] {
+  display: none !important;
+}
+.zz-pop-overlap {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--zz-pop-line);
+  font-size: 11.5px;
+  color: var(--zz-pop-muted);
+}
+.zz-pop-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--zz-pop-line);
+  margin: 0 2px;
+}
+.zz-pop-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.zz-pop-dot.on {
+  border-color: var(--zz-pop-text);
+  transform: scale(1.08);
+}
+.zz-pop-dot[data-c="yellow"] { background: #E5B832; }
+.zz-pop-dot[data-c="green"]  { background: #2E9464; }
+.zz-pop-dot[data-c="blue"]   { background: #3B82C4; }
+.zz-pop-dot[data-c="pink"]   { background: #D1546A; }
+
+.zz-pop-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--zz-pop-line);
+  background: transparent;
+  color: var(--zz-pop-text);
+  font-size: 12px;
+  cursor: pointer;
+  line-height: 1;
+}
+.zz-pop-btn.on {
+  background: var(--accent, #2C5270);
+  border-color: var(--accent, #2C5270);
+  color: var(--on-accent, #FFFDF9);
+}
+.zz-pop-btn.danger {
+  color: var(--warn, #A33120);
+  border-color: var(--warn-line, #E4C5BC);
+}
+.zz-pop-note-preview {
+  flex-basis: 100%;
+  padding: 5px 8px;
+  margin-top: 2px;
+  border-radius: 5px;
+  background: var(--zz-pop-tint);
+  color: var(--zz-pop-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-height: 72px;
+  overflow-y: auto;
+}
+
+@media print {
+  .zz-pop,
+  .zz-sweep-layer {
+    display: none !important;
+  }
+}
+
+.zz-erasing {
+  opacity: 0.22 !important;
+  transition: opacity 0.08s ease;
+}

@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/readerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/zz_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- U-12 Fused Single Top Bar (48dp, hides duplicate HTML 2nd bar inside Android shell):
+             [←] [目录] | Section Title (tap→Cover) | [Progress Chip (tap→Popover)] [生词?] [英考?] [默写] |
+             [Highlighter, Pencil, Eraser | 4 Permanent Colors | Undo] | [不消失/渐隐] [黑白主题] [⚙] -->
+        <HorizontalScrollView
+            android:id="@+id/readerTopBarScroll"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@color/zz_surface"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/readerTopBar"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@color/zz_surface"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp">
+
+                <TextView
+                    android:id="@+id/btnBackShelf"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:clickable="true"
+                    android:contentDescription="返回书架"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="←"
+                    android:textColor="@color/zz_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/btnToc"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:clickable="true"
+                    android:contentDescription="目录"
+                    android:focusable="true"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_zz_toc"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvReaderTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="返回封面"
+                    android:ellipsize="end"
+                    android:focusable="true"
+                    android:fontFamily="serif"
+                    android:gravity="center_vertical"
+                    android:maxLines="1"
+                    android:minWidth="72dp"
+                    android:textColor="@color/zz_text_strong"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
+
+                <!-- Interactive Reading Progress Pill (tap opens chapter progress preview popover) -->
+                <TextView
+                    android:id="@+id/tvReadProgressChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_leaf_chip"
+                    android:clickable="true"
+                    android:contentDescription="查看分章阅读进度"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="9dp"
+                    android:text="0%"
+                    android:textColor="@color/zz_green"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <!-- Dynamic Study Mode Chips (0px footprint on courses that do not use them) -->
+                <TextView
+                    android:id="@+id/btnVocabOnly"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:clickable="true"
+                    android:contentDescription="仅看生词"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="生词 0"
+                    android:textColor="@color/zz_text"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btnExamEn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:clickable="true"
+                    android:contentDescription="纯英考场视野"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="英考"
+                    android:textColor="@color/zz_text"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/btnRecite"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:clickable="true"
+                    android:contentDescription="默写自测"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="9dp"
+                    android:text="默写"
+                    android:textColor="@color/zz_text"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <!-- Permanent Fused Tool + Color + Undo Capsule (Colors NEVER collapse when clicking Eraser!) -->
+                <LinearLayout
+                    android:id="@+id/fusedInkCapsule"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_ink_capsule"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp">
+
+                    <ImageView
+                        android:id="@+id/btnToolHighlight"
+                        android:layout_width="30dp"
+                        android:layout_height="28dp"
+                        android:clickable="true"
+                        android:contentDescription="荧光笔"
+                        android:focusable="true"
+                        android:padding="3.5dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_zz_highlighter" />
+
+                    <ImageView
+                        android:id="@+id/btnToolPencil"
+                        android:layout_width="30dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="2dp"
+                        android:clickable="true"
+                        android:contentDescription="铅笔圈画"
+                        android:focusable="true"
+                        android:padding="3.5dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_zz_pencil" />
+
+                    <ImageView
+                        android:id="@+id/btnToolEraser"
+                        android:layout_width="30dp"
+                        android:layout_height="28dp"
+                        android:layout_marginStart="2dp"
+                        android:clickable="true"
+                        android:contentDescription="橡皮"
+                        android:focusable="true"
+                        android:padding="3.5dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_zz_eraser" />
+
+                    <View
+                        android:id="@+id/inkSep1"
+                        android:layout_width="1dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="5dp"
+                        android:background="@color/zz_capsule_line" />
+
+                    <!-- Permanent 4 Color Swatches (NEVER hidden on Eraser) -->
+                    <View
+                        android:id="@+id/swatchColorRed"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/bg_swatch_dot"
+                        android:clickable="true"
+                        android:contentDescription="朱砂红"
+                        android:focusable="true" />
+
+                    <View
+                        android:id="@+id/swatchColorYellow"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/bg_swatch_dot"
+                        android:clickable="true"
+                        android:contentDescription="暖琥珀黄"
+                        android:focusable="true" />
+
+                    <View
+                        android:id="@+id/swatchColorGreen"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/bg_swatch_dot"
+                        android:clickable="true"
+                        android:contentDescription="松烟绿"
+                        android:focusable="true" />
+
+                    <View
+                        android:id="@+id/swatchColorBlue"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
+                        android:background="@drawable/bg_swatch_dot"
+                        android:clickable="true"
+                        android:contentDescription="书卷蓝"
+                        android:focusable="true" />
+
+                    <View
+                        android:id="@+id/inkSep2"
+                        android:layout_width="1dp"
+                        android:layout_height="16dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginEnd="3dp"
+                        android:background="@color/zz_capsule_line" />
+
+                    <ImageView
+                        android:id="@+id/btnUndo"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:clickable="true"
+                        android:contentDescription="撤销"
+                        android:focusable="true"
+                        android:padding="3.5dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/ic_zz_undo" />
+                </LinearLayout>
+
+                <!-- Compact Single-Pill Persistence Toggle (Fixed minWidth prevents layout jitter when toggling 不消失 <-> 渐隐) -->
+                <TextView
+                    android:id="@+id/btnPersistToggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:layout_marginEnd="6dp"
+                    android:clickable="true"
+                    android:contentDescription="切换涂画留痕不消失或自动渐隐"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minWidth="54dp"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="9dp"
+                    android:text="不消失"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <!-- Hand-Drawn Sun/Moon Light/Dark Paper Toggle (Placed cleanly in freed slot beside persist toggle) -->
+                <ImageView
+                    android:id="@+id/btnThemeToggle"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:clickable="true"
+                    android:contentDescription="切换浅色与深色纸面"
+                    android:focusable="true"
+                    android:padding="4dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_zz_theme" />
+
+                <!-- Colored-Pencil Gear Settings Button (Font Size, Stroke Width, Smoothing, Annotated Image Export, Notes, Theme Pack) -->
+                <ImageView
+                    android:id="@+id/btnReaderSettings"
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_pill_btn"
+                    android:clickable="true"
+                    android:contentDescription="阅读与书写设置"
+                    android:focusable="true"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/ic_zz_gear" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <View
+            android:id="@+id/topBarDivider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/zz_line" />
+
+        <!-- Overlay Content Area: WebView ALWAYS keeps stable 100% width so opening Notes Drawer NEVER reflows ink! -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <FrameLayout
+                android:id="@+id/webViewContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- Right 332dp Overlay Notes Notebook (zero WebView width reflow, zero Markdown export clutter) -->
+            <LinearLayout
+                android:id="@+id/notesDrawer"
+                android:layout_width="332dp"
+                android:layout_height="match_parent"
+                android:layout_gravity="end"
+                android:background="@color/zz_surface"
+                android:elevation="8dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <View
+                    android:id="@+id/notesDivider"
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/zz_line" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="10dp">
+
+                        <TextView
+                            android:id="@+id/tvNotesDrawerHeader"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="serif"
+                            android:text="@string/notes_drawer_title"
+                            android:textColor="@color/zz_text_strong"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/btnCloseNotes"
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:clickable="true"
+                            android:contentDescription="收起批注栏"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:text="×"
+                            android:textColor="@color/zz_muted"
+                            android:textSize="18sp" />
+                    </LinearLayout>
+
+                    <!-- Row 1: All / Only Notes + Search -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="6dp">
+
+                        <TextView
+                            android:id="@+id/btnFilterAll"
+                            android:layout_width="wrap_content"
+                            android:layout_height="26dp"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_pill_primary"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:text="全部"
+                            android:textColor="@color/zz_on_accent"
+                            android:textSize="11.5sp" />
+
+                        <TextView
+                            android:id="@+id/btnFilterHasNote"
+                            android:layout_width="wrap_content"
+                            android:layout_height="26dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_pill_btn"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:text="有批注"
+                            android:textColor="@color/zz_text"
+                            android:textSize="11.5sp" />
+
+                        <EditText
+                            android:id="@+id/etSearchNotes"
+                            android:layout_width="0dp"
+                            android:layout_height="28dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_segment_container"
+                            android:hint="筛选…"
+                            android:importantForAutofill="no"
+                            android:inputType="text"
+                            android:maxLines="1"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:textColor="@color/zz_text"
+                            android:textColorHint="@color/zz_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- Row 2: Color Filter Swatches -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="8dp">
+
+                        <TextView
+                            android:id="@+id/btnColorAll"
+                            android:layout_width="wrap_content"
+                            android:layout_height="24dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_pill_btn"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="全色"
+                            android:textSize="11sp" />
+
+                        <View
+                            android:id="@+id/btnColorYellow"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_swatch_dot"
+                            android:clickable="true"
+                            android:contentDescription="筛选黄色"
+                            android:focusable="true" />
+
+                        <View
+                            android:id="@+id/btnColorGreen"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_swatch_dot"
+                            android:clickable="true"
+                            android:contentDescription="筛选绿色"
+                            android:focusable="true" />
+
+                        <View
+                            android:id="@+id/btnColorBlue"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_swatch_dot"
+                            android:clickable="true"
+                            android:contentDescription="筛选蓝色"
+                            android:focusable="true" />
+
+                        <View
+                            android:id="@+id/btnColorPink"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:background="@drawable/bg_swatch_dot"
+                            android:clickable="true"
+                            android:contentDescription="筛选红色"
+                            android:focusable="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/zz_line" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvNotes"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clipToPadding="false"
+                            android:padding="10dp" />
+
+                        <TextView
+                            android:id="@+id/tvNotesEmpty"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:lineSpacingExtra="4dp"
+                            android:padding="24dp"
+                            android:text="@string/notes_empty"
+                            android:textColor="@color/zz_muted"
+                            android:textSize="13sp"
+                            android:visibility="gone" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Bottom-end floating exit chip in fullscreen mode -->
+    <TextView
+        android:id="@+id/btnExitFullscreen"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="18dp"
+        android:alpha="0.9"
+        android:background="@drawable/bg_pill_btn"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:text="退出全屏"
+        android:textColor="@color/zz_text"
+        android:textSize="12sp"
+        android:visibility="gone" />
+</FrameLayout>

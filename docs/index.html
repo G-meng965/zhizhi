@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知枝（Zhizhi）· AI 课程资料生成 Skill 与配套平板学习阅读器</title>
+  <link rel="icon" href="assets/zhizhi-logo-ivory.png" type="image/png" />
+  <style>
+    :root {
+      --paper: #FBF8F1;
+      --paper-soft: #F4EFE4;
+      --card: #FFFDF8;
+      --ink: #1F2D27;
+      --muted: #5E6A64;
+      --line: #E3DCCF;
+      --sage: #2E6B50;
+      --sage-soft: #EAF2ED;
+      --wood: #8A5E36;
+      --wood-soft: #F7EFE4;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--sage); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 248, 241, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .nav a { color: var(--muted); font-weight: 500; }
+    .nav a:hover { color: var(--sage); text-decoration: none; }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.4vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--sage);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--sage);
+      color: #FFFDF8;
+      border-color: var(--sage);
+    }
+    .btn-primary:hover {
+      background: #255841;
+      color: #FFFDF8;
+    }
+    .hero-shot {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .hero-shot img {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+    }
+    .hero-shot figcaption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    section { margin-top: 48px; }
+    .sec-head {
+      margin-bottom: 18px;
+    }
+    .sec-head h2 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .demo-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+    }
+    .prompt-box {
+      position: relative;
+      background: #232A26;
+      color: #F4EFE4;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #FFFDF8;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.2); }
+    .shot-card figure {
+      margin: 0;
+    }
+    .shot-card img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+    .shot-card figcaption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .note-banner {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--wood-soft);
+      border: 1px solid #E5D4BD;
+      color: #5E3E22;
+      font-size: 13.5px;
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 860px) {
+      .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="assets/zhizhi-logo-transparent.png" alt="知枝 Logo" />
+        <span>知枝（Zhizhi）</span>
+      </div>
+      <nav class="nav">
+        <a href="#demos">在线样书体验</a>
+        <a href="#quickstart">零接触使用指南</a>
+        <a href="#tablet">平板阅读器实景</a>
+        <a href="#downloads">下载与仓库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge">数智马拉松作品在线展示 · 纯静态离线架构</span>
+        <h1>把零散课件，变成好懂、好用的离线学习资料</h1>
+        <p class="lead">
+          <strong>知枝</strong>由两部分协同组成：面向 AI Agent 的 <strong>「知枝 Skill 工具包」</strong>（丢进课件即生成几百 KB 单文件交互式 HTML 复习网页），以及面向安卓横屏平板的 <strong>「知枝阅读器」</strong>（书架管书、防掌触手写、侧键切换、渐隐/永久双态荧光笔）。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demos">直接在线试读成品手册</a>
+          <a class="btn" href="#quickstart">30 秒装进你的 Agent</a>
+          <a class="btn" id="apkLinkTop" href="../releases/知枝_v0.5.0_平板横版.apk">下载平板 APK (v0.5.0)</a>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <img src="assets/pad_think_clean.png" alt="知枝平板端阅读界面实拍" />
+        <figcaption>真机实景：知枝安卓平板阅读器横屏界面与内置彩铅逻辑思考图</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>本体结构：轻量化生成 + 深度化精读</h2>
+        <p>没有复杂账号和服务器依赖，HTML 手册发给谁都能双击秒开；有平板时放进阅读器获得完整批注体验。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>第一部分 · 知枝 Skill（AI 资料生成端）</h3>
+            <p>将 <code>study-handbook/</code> 放进任意支持 Skill 的 AI Agent，把 PPT、PDF、Word 或截图交给它，即可按「完整可靠、高效易懂、逻辑连贯」三宗旨生成单文件纯离线 HTML。</p>
+            <div class="pill-row">
+              <span class="pill">单文件纯离线</span>
+              <span class="pill">全学科通用</span>
+              <span class="pill">彩铅思考/分裂导图</span>
+              <span class="pill">实时公式演算器</span>
+              <span class="pill">一键默写自测</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>第二部分 · 安卓平板阅读器（深度精读端）</h3>
+            <p>Android 8.0+ 平板横屏即装即用。支持扫描微信/QQ 新书与同 Wi-Fi 秒传，采用单层 48dp 融合顶栏、笔手分离防掌触、侧键快切橡皮/撤销、4 模式荧光笔与高清长图导出。</p>
+            <div class="pill-row">
+              <span class="pill">微信/QQ 扫书</span>
+              <span class="pill">防掌触笔手分离</span>
+              <span class="pill">不消失 / 2.5s 渐隐</span>
+              <span class="pill">3 套可热切主题</span>
+              <span class="pill">带勾画长图导出</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="sec-head">
+        <h2>在线样书体验（纯静态 HTML，无需服务器即点即玩）</h2>
+        <p>以下 3 份均为知枝 Skill 直接构建的纯离线单文件 HTML 成品。点击打开后可亲自试用左侧目录、交互小实验、默写遮罩与双语切换。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <img class="demo-thumb" src="assets/dm_calc.png" alt="数据挖掘交互演算器预览" />
+            <h3 style="margin-top:12px;">《数据挖掘：理论与实践》</h3>
+            <p>展示最新 <code>the-tree</code> 彩铅绘本包、<code>:::think</code> 思考图、<code>:::branch</code> 分裂导图、6 台实时参数演算器与 464 处五色默写重点。</p>
+          </div>
+          <a class="btn btn-primary" href="demos/data-mining.html" target="_blank" rel="noopener">打开在线体验 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <img class="demo-thumb" src="assets/pad_branch_clean.png" alt="商务规则建模双语手册预览" />
+            <h3 style="margin-top:12px;">《商务规则建模》全英双语</h3>
+            <p>展示全英课程专属 <code>bilingual-en</code> 模式：顶栏一键开启「英考视野」隐去中文释义，自检题支持中文译文折叠偷看。</p>
+          </div>
+          <a class="btn btn-primary" href="demos/bilingual-rules.html" target="_blank" rel="noopener">打开在线体验 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <img class="demo-thumb" src="assets/shot_cet4_active.png" alt="四级高频700词词表自测预览" />
+            <h3 style="margin-top:12px;">《四级高频 700 词》词表版</h3>
+            <p>展示 <code>:::vocab</code> 轻量离线词表：一键全局遮罩中文释义、点击偷看、右侧打勾标生词并支持顶栏「仅看生词」筛选。</p>
+          </div>
+          <a class="btn btn-primary" href="demos/cet4-700.html" target="_blank" rel="noopener">打开在线体验 →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="sec-head">
+        <h2>零接触使用指南（给新用户 &amp; 对方的 AI Agent）</h2>
+        <p>核心构建仅需 Python 3.10+ 标准库；无需自己懂前端或写网页代码。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <h3>1. 安装 Skill 并扔给 Agent</h3>
+            <p>下载 <code>study-handbook-2.5.1.zip</code> 解压到你的 Agent 技能目录（如 <code>.agent/skills/study-handbook/</code> 或 <code>.claude/skills/study-handbook/</code>），把课程 PPT / PDF 发给 Agent 并发送右侧提示词即可。</p>
+            <div class="note-banner">
+              <strong>零配置提示：</strong>无需额外服务器。若处理复杂扫描件 PDF，可选执行 <code>pip install -r requirements-optional.txt</code> 开启精确分栏与纯 CPU OCR。
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>2. 给 Agent 的直接指令（复制即用）</h3>
+            <div class="prompt-box" id="agentPrompt">请先阅读 study-handbook/SKILL.md 与其中引用的规范文档，帮我把这批课程课件整理成一份「知枝」纯离线单文件 HTML 学习手册；最后运行 build.py 与 check.py --impeccable 确认 0 错误后交付给我。
+              <button class="copy-btn" type="button" onclick="copyPrompt()">复制指令</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tablet">
+      <div class="sec-head">
+        <h2>配套安卓平板阅读器 · 真机实景</h2>
+        <p>所有界面均为真机运行截屏，手写笔迹与高亮全本地存储，无云端依赖。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card shot-card">
+          <figure>
+            <img src="assets/pad_shelf_clean.png" alt="知枝平板书架实拍" />
+            <figcaption><strong>暖纸书架与生长枝条</strong>：支持微信/QQ 扫书与同 Wi-Fi 秒传，每本书的枝条随已读进度长出新叶。</figcaption>
+          </figure>
+        </div>
+        <div class="card shot-card">
+          <figure>
+            <img src="assets/pad_think_clean.png" alt="知枝平板精读界面实拍" />
+            <figcaption><strong>单层融合顶栏</strong>：去掉多余二级栏不遮挡正文，支持彩铅/手绘/素纸 3 套主题包零重载切换。</figcaption>
+          </figure>
+        </div>
+        <div class="card shot-card">
+          <figure>
+            <img src="assets/pad_topbar_tools.png" alt="知枝平板批注顶栏实景放大" />
+            <figcaption><strong>手写笔深度打磨</strong>：笔手分离防掌触、侧键快切橡皮/撤销，以及「不消失 / 2.5s 渐隐」四模式荧光笔。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <div class="sec-head">
+        <h2>下载安装包与源码仓库</h2>
+        <p>Skill 工具包、签名平板 APK 与完整源码均已整理就绪。</p>
+      </div>
+      <div class="card">
+        <div class="cta-row">
+          <a class="btn btn-primary" id="skillZipLink" href="../releases/study-handbook-2.5.1.zip">下载知枝 Skill 包 (.zip · 496 KB)</a>
+          <a class="btn btn-primary" id="apkLinkBottom" href="../releases/知枝_v0.5.0_平板横版.apk">下载平板阅读器 APK (v0.5.0 · 5.4 MB)</a>
+          <a class="btn" id="repoLink" href="../README.md">查看 GitHub 代码仓库与架构说明</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>知枝（Zhizhi）· 武汉大学信息管理学院 个人参赛作品</span>
+      <span>开源致谢：PyMuPDF · PyMuPDF4LLM · MarkItDown · RapidOCR · D2 · AndroidX WebKit</span>
+    </footer>
+  </main>
+
+  <script>
+    function copyPrompt() {
+      const box = document.getElementById("agentPrompt");
+      const text = box.childNodes[0].textContent.trim();
+      navigator.clipboard?.writeText(text).then(() => {
+        const btn = box.querySelector(".copy-btn");
+        btn.textContent = "已复制";
+        setTimeout(() => { btn.textContent = "复制指令"; }, 1800);
+      });
+    }
+    // 自动适配 GitHub Pages 与本地预览路径
+    (function () {
+      const host = location.hostname;
+      if (host.endsWith(".github.io")) {
+        const owner = host.split(".")[0];
+        const segs = location.pathname.split("/").filter(Boolean);
+        const repo = segs[0] || "";
+        if (owner && repo) {
+          const base = "https://github.com/" + owner + "/" + repo;
+          document.getElementById("skillZipLink").href = base + "/raw/main/releases/study-handbook-2.5.1.zip";
+          const apkRaw = base + "/raw/main/releases/" + encodeURIComponent("知枝_v0.5.0_平板横版.apk");
+          document.getElementById("apkLinkTop").href = apkRaw;
+          document.getElementById("apkLinkBottom").href = apkRaw;
+          document.getElementById("repoLink").href = base;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

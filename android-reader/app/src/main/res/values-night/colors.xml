@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Zhizhi Warm Ink Dark Palette (aligned with study-handbook v2.4) -->
+    <color name="zz_bg">#181715</color>
+    <color name="zz_surface">#211F1C</color>
+    <color name="zz_paper_tint">#272420</color>
+    <color name="zz_paper_deep">#322E28</color>
+    <color name="zz_line">#38332C</color>
+    <color name="zz_line_strong">#524A40</color>
+    <color name="zz_text">#EAE4DB</color>
+    <color name="zz_text_strong">#F7F3EC</color>
+    <color name="zz_muted">#ADA397</color>
+    <color name="zz_accent">#8AB5D9</color>
+    <color name="zz_accent_tint">#1F2A33</color>
+    <color name="zz_on_accent">#14181C</color>
+    <color name="zz_green">#8CC27A</color>
+    <color name="zz_green_tint">#243022</color>
+    <color name="zz_green_line">#3E543A</color>
+    <color name="zz_continue_bg">#25221D</color>
+    <color name="zz_continue_line">#463D32</color>
+    <color name="zz_wood_fill">#3B3022</color>
+    <color name="zz_wood_rim">#7B6141</color>
+    <color name="zz_wood_ink">#F2DFC0</color>
+    <color name="zz_capsule_bg">#2B2620</color>
+    <color name="zz_capsule_line">#544738</color>
+    <color name="zz_warn">#F09180</color>
+    <color name="zz_warn_tint">#32211C</color>
+
+    <color name="zz_hl_yellow">#DFB33A</color>
+    <color name="zz_hl_green">#52B788</color>
+    <color name="zz_hl_blue">#68A8E5</color>
+    <color name="zz_hl_pink">#E67A8E</color>
+    <color name="zz_ink_red">#EE7566</color>
+    <color name="zz_ink_blue">#8AB5D9</color>
+    <color name="zz_ink_green">#78C7A0</color>
+</resources>

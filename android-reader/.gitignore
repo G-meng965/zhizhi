@@ -1,0 +1,28 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.apk
+!release/
+*.aab
+*.ap_
+*.dex
+*.class
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Secrets / keystores
+*.jks
+*.keystore
+keystore.properties
+
+# Test & temp artifacts
+node_modules/
+__pycache__/
+*.pyc
+.codex-review-*.md

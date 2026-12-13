@@ -1,0 +1,19 @@
+# Python
+**/__pycache__/
+*.pyc
+*.pyo
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+
+# Android build / local secrets
+android-reader/.gradle/
+android-reader/build/
+android-reader/app/build/
+android-reader/local.properties
+android-reader/keystore.properties
+android-reader/*.jks
+android-reader/*.keystore
