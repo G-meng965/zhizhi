@@ -310,8 +310,9 @@
           <strong>知枝</strong>由两部分协同组成：面向 AI Agent 的 <strong>「知枝 Skill 工具包」</strong>（丢进课件即生成几百 KB 单文件交互式 HTML 复习网页），以及面向安卓横屏平板的 <strong>「知枝阅读器」</strong>（书架管书、防掌触手写、侧键切换、渐隐/永久双态荧光笔）。
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#demos">直接在线试读成品手册</a>
-          <a class="btn" href="#quickstart">30 秒装进你的 Agent</a>
+          <a class="btn btn-primary" href="tablet-demo.html" target="_blank" rel="noopener">体验平板手写批注模拟 →</a>
+          <a class="btn" href="#demos">试读 5 门新版逻辑路线样书</a>
+          <a class="btn" href="#quickstart">30 秒装进 Agent</a>
           <a class="btn" id="apkLinkTop" href="../releases/知枝_v0.5.0_平板横版.apk">下载平板 APK (v0.5.0)</a>
         </div>
       </div>
@@ -358,24 +359,45 @@
 
     <section id="demos">
       <div class="sec-head">
-        <h2>在线样书体验（纯静态 HTML，无需服务器即点即玩）</h2>
-        <p>以下 3 份均为知枝 Skill 直接构建的纯离线单文件 HTML 成品。点击打开后可亲自试用左侧目录、交互小实验、默写遮罩与双语切换。</p>
+        <h2>在线交互体验（纯静态页面，无需服务器即点即玩）</h2>
+        <p>所有课程样书均已升级至最新 <code>v2.5.1</code>（含 <code>the-tree</code> 彩铅绘本包与封面「全书逻辑思考路线」）。额外提供平板批注模拟页，可直接在浏览器试用涂画与 2.5 秒渐隐荧光笔。</p>
       </div>
+
+      <div class="card" style="margin-bottom:18px; background: var(--wood-soft); border-color: #E2D1B8;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+          <div style="max-width:720px;">
+            <span class="badge" style="background:#FFFDF8; color:#8A5E36; margin-bottom:8px;">平板使用示例 · 同源批注内核网页模拟</span>
+            <h3>平板端横屏阅读 &amp; 手写批注模拟体验页</h3>
+            <p>单独打开普通 HTML 手册时为纯阅读模式；如需在浏览器直接试用手写批注，请点右侧按钮进入平板模拟版——复用安卓 <code>v0.5.0</code> 同源 <code>annotator.js</code> 引擎，可亲手拖动试用 <strong>荧光笔（不消失 / 2.5s 渐隐 × 贴字 / 自由涂画）</strong>、<strong>铅笔</strong>、<strong>橡皮</strong> 与 <strong>撤销</strong>。（真机防掌触与侧键快切请安装 APK 体验）</p>
+          </div>
+          <a class="btn btn-primary" href="tablet-demo.html" target="_blank" rel="noopener">打开平板手写批注模拟 →</a>
+        </div>
+      </div>
+
       <div class="grid-3">
         <article class="card">
           <div>
             <img class="demo-thumb" src="assets/dm_calc.png" alt="数据挖掘交互演算器预览" />
             <h3 style="margin-top:12px;">《数据挖掘：理论与实践》</h3>
-            <p>展示最新 <code>the-tree</code> 彩铅绘本包、<code>:::think</code> 思考图、<code>:::branch</code> 分裂导图、6 台实时参数演算器与 464 处五色默写重点。</p>
+            <p>展示新版封面逻辑路线图、<code>:::think</code> 思考图、<code>:::branch</code> 分裂导图、6 台实时参数演算器与 464 处五色默写重点。</p>
           </div>
           <a class="btn btn-primary" href="demos/data-mining.html" target="_blank" rel="noopener">打开在线体验 →</a>
         </article>
 
         <article class="card">
           <div>
+            <img class="demo-thumb" src="assets/dm_cover.png" alt="信息系统分析与设计新版预览" />
+            <h3 style="margin-top:12px;">《信息系统分析与设计》</h3>
+            <p>已升级至 <code>v2.5.1</code> 逻辑路线图与彩铅绘本包：13 模块、24 节连续精讲、8 张 D2 架构图与 ROI 交互演算器。</p>
+          </div>
+          <a class="btn btn-primary" href="demos/isad.html" target="_blank" rel="noopener">打开在线体验 →</a>
+        </article>
+
+        <article class="card">
+          <div>
             <img class="demo-thumb" src="assets/pad_branch_clean.png" alt="商务规则建模双语手册预览" />
             <h3 style="margin-top:12px;">《商务规则建模》全英双语</h3>
-            <p>展示全英课程专属 <code>bilingual-en</code> 模式：顶栏一键开启「英考视野」隐去中文释义，自检题支持中文译文折叠偷看。</p>
+            <p>已升级至 <code>v2.5.1</code> 逻辑路线图：支持「英考视野」一键隐去中文、习题折叠译文、5 张 D2 图与 2 台交互演算器。</p>
           </div>
           <a class="btn btn-primary" href="demos/bilingual-rules.html" target="_blank" rel="noopener">打开在线体验 →</a>
         </article>
@@ -384,9 +406,18 @@
           <div>
             <img class="demo-thumb" src="assets/shot_cet4_active.png" alt="四级高频700词词表自测预览" />
             <h3 style="margin-top:12px;">《四级高频 700 词》词表版</h3>
-            <p>展示 <code>:::vocab</code> 轻量离线词表：一键全局遮罩中文释义、点击偷看、右侧打勾标生词并支持顶栏「仅看生词」筛选。</p>
+            <p>已升级至 <code>v2.5.1</code> 逻辑路线图：700 词离线默写遮罩、点击偷看、生词打勾标记与顶栏「仅看生词」筛选。</p>
           </div>
           <a class="btn btn-primary" href="demos/cet4-700.html" target="_blank" rel="noopener">打开在线体验 →</a>
+        </article>
+
+        <article class="card">
+          <div>
+            <img class="demo-thumb" src="assets/pad_think_clean.png" alt="英语六级作文与翻译三天速成手册预览" />
+            <h3 style="margin-top:12px;">《英语六级作文与翻译》</h3>
+            <p>已升级至 <code>v2.5.1</code> 逻辑路线图：6 模块冲刺路线、拆句排序交互组件、词块速记与仿真逐句对照译题。</p>
+          </div>
+          <a class="btn btn-primary" href="demos/cet6-sprint.html" target="_blank" rel="noopener">打开在线体验 →</a>
         </article>
       </div>
     </section>

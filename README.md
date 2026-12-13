@@ -7,11 +7,15 @@
 
 ## 一、零接触快速体验（无需配环境、无需服务器）
 
-### 1. 在线体验成品手册（GitHub Pages 静态演示 · 无需配置环境）
+### 1. 在线体验成品手册与平板批注模拟（GitHub Pages 静态演示 · 无需配置环境）
 - **在线体验主页**：[https://g-meng965.github.io/zhizhi/](https://g-meng965.github.io/zhizhi/)
-- **《数据挖掘：理论与实践》精解手册**（[在线打开](https://g-meng965.github.io/zhizhi/demos/data-mining.html) · `docs/demos/data-mining.html`）：体验 `the-tree` 彩铅思考图 `:::think` / 分裂导图 `:::branch`、6 台实时交互算法演算器与 464 处一键默写重点。
-- **《商务规则建模》全英双语手册**（[在线打开](https://g-meng965.github.io/zhizhi/demos/bilingual-rules.html) · `docs/demos/bilingual-rules.html`）：体验全英课程专属「英考视野」一键隐去中文、习题折叠译文与参数演算器。
-- **《四级高频 700 词》速刷手册**（[在线打开](https://g-meng965.github.io/zhizhi/demos/cet4-700.html) · `docs/demos/cet4-700.html`）：体验词表一键遮罩默写、生词标记与「仅看生词」筛选。
+- **平板横屏手写批注模拟页**（[在线打开涂画](https://g-meng965.github.io/zhizhi/tablet-demo.html) · `docs/tablet-demo.html`）：复用知枝安卓 `v0.5.0` 同源批注内核，可在浏览器直接用鼠标/触屏试用 **荧光笔（不消失 / 2.5s 渐隐 × 贴字 / 自由涂画）**、**铅笔**、**橡皮** 与 **撤销**。
+- **5 门新版 `v2.5.1` 课程样书**（全部搭载新版封面逻辑思考路线与 `the-tree` 彩铅绘本包）：
+  - 《数据挖掘：理论与实践》：[在线打开](https://g-meng965.github.io/zhizhi/demos/data-mining.html)
+  - 《信息系统分析与设计》：[在线打开](https://g-meng965.github.io/zhizhi/demos/isad.html)
+  - 《商务规则建模》全英双语：[在线打开](https://g-meng965.github.io/zhizhi/demos/bilingual-rules.html)
+  - 《四级高频 700 词》词表版：[在线打开](https://g-meng965.github.io/zhizhi/demos/cet4-700.html)
+  - 《英语六级作文与翻译》三天速成：[在线打开](https://g-meng965.github.io/zhizhi/demos/cet6-sprint.html)
 
 > 本地审阅也可直接双击打开 `docs/index.html` 浏览全部演示入口。
 
