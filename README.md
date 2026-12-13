@@ -7,11 +7,11 @@
 
 ## 一、零接触快速体验（无需配环境、无需服务器）
 
-### 1. 在线体验成品手册（GitHub Pages 静态演示）
-知枝生成的学习手册本身就是**纯静态单文件 HTML**，不需要后端服务器。开启 GitHub Pages 后，可直接在线点击体验三门真实学科手册：
-- **《数据挖掘：理论与实践》精解手册**（`docs/demos/data-mining.html`）：体验 `the-tree` 彩铅思考图 `:::think` / 分裂导图 `:::branch`、6 台实时交互算法演算器与 464 处一键默写重点。
-- **《商务规则建模》全英双语手册**（`docs/demos/bilingual-rules.html`）：体验全英课程专属「英考视野」一键隐去中文、习题折叠译文与参数演算器。
-- **《四级高频 700 词》速刷手册**（`docs/demos/cet4-700.html`）：体验词表一键遮罩默写、生词标记与「仅看生词」筛选。
+### 1. 在线体验成品手册（GitHub Pages 静态演示 · 无需配置环境）
+- **在线体验主页**：[https://g-meng965.github.io/zhizhi/](https://g-meng965.github.io/zhizhi/)
+- **《数据挖掘：理论与实践》精解手册**（[在线打开](https://g-meng965.github.io/zhizhi/demos/data-mining.html) · `docs/demos/data-mining.html`）：体验 `the-tree` 彩铅思考图 `:::think` / 分裂导图 `:::branch`、6 台实时交互算法演算器与 464 处一键默写重点。
+- **《商务规则建模》全英双语手册**（[在线打开](https://g-meng965.github.io/zhizhi/demos/bilingual-rules.html) · `docs/demos/bilingual-rules.html`）：体验全英课程专属「英考视野」一键隐去中文、习题折叠译文与参数演算器。
+- **《四级高频 700 词》速刷手册**（[在线打开](https://g-meng965.github.io/zhizhi/demos/cet4-700.html) · `docs/demos/cet4-700.html`）：体验词表一键遮罩默写、生词标记与「仅看生词」筛选。
 
 > 本地审阅也可直接双击打开 `docs/index.html` 浏览全部演示入口。
 
